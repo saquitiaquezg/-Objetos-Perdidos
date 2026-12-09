@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publicar objeto · Objetos Perdidos UNAL</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="logo" href="index.html">🔎 Objetos <span>Perdidos</span></a>
+      <nav class="nav">
+        <a href="index.html">Buscar</a>
+        <a href="publicar.html" class="boton-nav activo">+ Publicar objeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor seccion">
+    <a class="volver" href="index.html">← Volver a la búsqueda</a>
+    <h1>Publicar un objeto</h1>
+
+    <div id="avisos"></div>
+
+    <form class="tarjeta-form" id="form-objeto" novalidate>
+      <fieldset>
+        <legend>1. ¿Qué pasó?</legend>
+        <div class="selector-tipo">
+          <input type="radio" id="tipo-perdido" name="tipo" value="perdido" checked>
+          <label for="tipo-perdido">😟 Perdí algo<small>Lo estoy buscando</small></label>
+          <input type="radio" id="tipo-encontrado" name="tipo" value="encontrado">
+          <label for="tipo-encontrado">🙌 Encontré algo<small>Quiero devolverlo</small></label>
+        </div>
+      </fieldset>
+
+      <hr class="separador">
+
+      <fieldset>
+        <legend>2. Datos del objeto</legend>
+        <div class="campos">
+          <div class="campo ancho">
+            <label for="titulo">Título</label>
+            <input id="titulo" name="titulo" required minlength="3" maxlength="120"
+                   placeholder="Ej.: Billetera de cuero negra">
+          </div>
+          <div class="campo ancho">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" required minlength="5" maxlength="2000"
+                      placeholder="Color, marca, tamaño, qué tenía adentro..."></textarea>
+            <span class="ayuda" id="ayuda-descripcion">Si lo encontraste, no cuentes todos los detalles: así puedes comprobar quién es el dueño.</span>
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" name="categoria" required>
+              <option value="">Elige una...</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="fecha" id="etiqueta-fecha">¿Cuándo lo perdiste?</label>
+            <input type="date" id="fecha" name="fecha" required>
+          </div>
+          <div class="campo ancho">
+            <label for="lugar" id="etiqueta-lugar">¿Dónde lo perdiste?</label>
+            <input id="lugar" name="lugar" required minlength="2" maxlength="150"
+                   placeholder="Ej.: Biblioteca, segundo piso">
+          </div>
+          <div class="campo ancho">
+            <label>Foto <span class="opcional">(opcional)</span></label>
+            <label class="zona-foto" id="zona-foto" for="foto">
+              <img id="vista-previa" alt="Vista previa de la foto" hidden>
+              <span id="texto-foto">📷 Haz clic o arrastra una imagen aquí<br><small class="ayuda">JPG, PNG o WEBP · máximo 5 MB</small></span>
+              <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <button type="button" class="boton" id="quitar-foto" hidden style="align-self:flex-start;padding:0.3rem 0;color:var(--rojo);background:none">Quitar foto</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <hr class="separador">
+
+      <fieldset>
+        <legend>3. Tus datos de contacto</legend>
+        <div class="campos">
+          <div class="campo">
+            <label for="contacto_nombre">Nombre</label>
+            <input id="contacto_nombre" name="contacto_nombre" required minlength="2" maxlength="100"
+                   autocomplete="name">
+          </div>
+          <div class="campo">
+            <label for="contacto_email">Correo electrónico</label>
+            <input type="email" id="contacto_email" name="contacto_email" required maxlength="150"
+                   autocomplete="email" placeholder="tucorreo@unal.edu.co">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="acciones-form">
+        <a class="boton" href="index.html" style="color:var(--texto-suave)">Cancelar</a>
+        <button type="submit" class="boton boton-primario" id="boton-enviar">Publicar objeto</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="pie">Proyecto final · Tendencias en ASI 2026-2 · Universidad Nacional de Colombia, sede Manizales</footer>
+
+  <script src="js/categorias.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/publicar.js"></script>
+</body>
+</html>

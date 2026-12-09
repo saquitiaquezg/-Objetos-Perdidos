@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del objeto · Objetos Perdidos UNAL</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="logo" href="index.html">🔎 Objetos <span>Perdidos</span></a>
+      <nav class="nav">
+        <a href="index.html">Buscar</a>
+        <a href="publicar.html" class="boton-nav">+ Publicar objeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor seccion">
+    <a class="volver" href="index.html">← Volver a la búsqueda</a>
+    <div id="avisos"></div>
+
+    <div id="contenido"><p class="cargando">Cargando objeto...</p></div>
+
+    <section class="recuperacion" id="seccion-solicitud" hidden>
+      <form class="tarjeta-form" id="form-solicitud" novalidate>
+        <h2 id="titulo-solicitud" style="margin-top:0">Solicitar la recuperación</h2>
+        <p class="ayuda" id="ayuda-solicitud" style="font-size:0.95rem;margin-top:-0.5rem"></p>
+        <div id="avisos-solicitud"></div>
+        <div class="campos">
+          <div class="campo">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" name="nombre" required minlength="2" maxlength="100" autocomplete="name">
+          </div>
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" required maxlength="150" autocomplete="email"
+                   placeholder="tucorreo@unal.edu.co">
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono <span class="opcional">(opcional)</span></label>
+            <input type="tel" id="telefono" name="telefono" maxlength="30" autocomplete="tel">
+          </div>
+          <div class="campo ancho">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" required minlength="10" maxlength="1000"></textarea>
+            <span class="ayuda" id="contador-mensaje">Mínimo 10 caracteres.</span>
+          </div>
+        </div>
+        <div class="acciones-form">
+          <button type="submit" class="boton boton-primario" id="boton-solicitud">Enviar solicitud</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">Proyecto final · Tendencias en ASI 2026-2 · Universidad Nacional de Colombia, sede Manizales</footer>
+
+  <script src="js/categorias.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/objeto.js"></script>
+</body>
+</html>
