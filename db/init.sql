@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Esquema de referencia - Plataforma de Objetos Perdidos (PostgreSQL)
--- Para Alexandra: puede copiarse como db/init.sql en el docker-compose.
+
 --
 -- Nota: la API también crea estas tablas sola si no existen, así que este
 -- archivo sirve para documentar la base de datos y cargar datos de ejemplo.
