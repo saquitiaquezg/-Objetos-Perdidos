@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objetos Perdidos UNAL</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="logo" href="index.html">🔎 Objetos <span>Perdidos</span></a>
+      <nav class="nav">
+        <a href="index.html" class="activo">Buscar</a>
+        <a href="publicar.html" class="boton-nav">+ Publicar objeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="portada">
+    <div class="contenedor">
+      <h1>¿Perdiste algo o encontraste algo?</h1>
+      <p>Publica objetos perdidos o encontrados en la universidad, busca entre los reportes y pide la recuperación de lo que es tuyo.</p>
+      <div class="acciones">
+        <a class="boton boton-primario" href="publicar.html?tipo=perdido">Reportar algo que perdí</a>
+        <a class="boton boton-secundario" href="publicar.html?tipo=encontrado">Publicar algo que encontré</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="contenedor">
+    <div class="estadisticas" id="estadisticas" aria-live="polite">
+      <div class="estadistica"><strong id="est-perdidos">–</strong><span>Objetos perdidos</span></div>
+      <div class="estadistica"><strong id="est-encontrados">–</strong><span>Objetos encontrados</span></div>
+      <div class="estadistica"><strong id="est-recuperados">–</strong><span>Ya recuperados</span></div>
+      <div class="estadistica"><strong id="est-solicitudes">–</strong><span>Solicitudes pendientes</span></div>
+    </div>
+
+    <section class="seccion">
+      <h2>Buscar objetos</h2>
+
+      <form class="filtros" id="form-filtros" role="search">
+        <div class="campo campo-texto">
+          <label for="q">¿Qué buscas?</label>
+          <input type="search" id="q" name="q" placeholder="Ej.: billetera, audífonos, biblioteca...">
+        </div>
+        <div class="campo">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" name="tipo">
+            <option value="">Todos</option>
+            <option value="perdido">Perdidos</option>
+            <option value="encontrado">Encontrados</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria">
+            <option value="">Todas</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado">
+            <option value="activo">Sin recuperar</option>
+            <option value="recuperado">Recuperados</option>
+            <option value="">Todos</option>
+          </select>
+        </div>
+      </form>
+
+      <div id="avisos"></div>
+      <p class="resumen-resultados" id="resumen" aria-live="polite"></p>
+      <div class="rejilla" id="resultados">
+        <p class="cargando">Cargando objetos...</p>
+      </div>
+      <div class="paginacion" id="paginacion" hidden>
+        <button class="boton boton-verde" id="anterior" type="button">← Anteriores</button>
+        <span id="pagina"></span>
+        <button class="boton boton-verde" id="siguiente" type="button">Siguientes →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">Proyecto final · Tendencias en ASI 2026-2 · Universidad Nacional de Colombia, sede Manizales</footer>
+
+  <script src="js/categorias.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

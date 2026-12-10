@@ -223,3 +223,11 @@ __marimo__/
 .streamlit/secrets.toml
 *.db
 api/uploads/
+
+# Docker y archivos locales
+.env.*
+!.env.example
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
